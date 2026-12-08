@@ -11,6 +11,7 @@ import {
 } from "@zjedene-medusa/framework/http"
 import {
   getRuleAttributesMap,
+  numericOperatorsMap,
   operatorsMap,
   ruleQueryConfigurations,
   shapeRuleValuesWithoutQuery,
@@ -118,7 +119,9 @@ export const GET = async (
         ),
         attribute_label: currentRuleAttribute.label,
         operator_label:
-          operatorsMap[promotionRule.operator]?.label || promotionRule.operator,
+          numericOperatorsMap[promotionRule.operator]?.label ||
+          operatorsMap[promotionRule.operator]?.label ||
+          promotionRule.operator,
       })
       continue
     }
