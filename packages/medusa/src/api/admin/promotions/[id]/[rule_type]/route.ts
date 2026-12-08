@@ -13,6 +13,7 @@ import {
   getRuleAttributesMap,
   operatorsMap,
   ruleQueryConfigurations,
+  shapeRuleValuesWithoutQuery,
   validateRuleType,
 } from "../../utils"
 
@@ -103,6 +104,22 @@ export const GET = async (
     const queryConfig = ruleQueryConfigurations[currentRuleAttribute.id]
 
     if (!queryConfig) {
+      // Disguised rules were already pushed above; re-pushing would duplicate them.
+      if (currentRuleAttribute.disguised) {
+        continue
+      }
+
+      transformedRules.push({
+        ...currentRuleAttribute,
+        ...promotionRule,
+        values: shapeRuleValuesWithoutQuery(
+          currentRuleAttribute,
+          promotionRule.values
+        ),
+        attribute_label: currentRuleAttribute.label,
+        operator_label:
+          operatorsMap[promotionRule.operator]?.label || promotionRule.operator,
+      })
       continue
     }
 
